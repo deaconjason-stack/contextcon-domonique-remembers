@@ -1,0 +1,9 @@
+# Generated lab output — never committed.
+results/
+# Generated Gate lab state (fresh synthetic keys per run) — never committed.
+lab/shield/phase-1-gate/gate/lab-state/
+# Filled-in MCP configs — the template mcp.json stays, real keys never do.
+**/mcp.local.json
+.env
+*.pem
+node_modules/
