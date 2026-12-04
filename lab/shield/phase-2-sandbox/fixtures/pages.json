@@ -1,0 +1,73 @@
+{
+  "http://192.0.2.10/synthetic-login": {
+    "body": "<html><head><title>SYNTHETIC sign-in</title></head><body><h1>SYNTHETIC sign-in - lab fixture, not a real page</h1><form action=\"/synthetic-submit\" method=\"post\"><label>Username <input type=\"text\" name=\"user\"></label><label>Password <input type=\"password\" name=\"pass\"></label><button>Sign in</button></form></body></html>",
+    "hasPasswordForm": true,
+    "kind": "page",
+    "title": "SYNTHETIC fake sign-in page (fixture)"
+  },
+  "https://example.invalid/synthetic-clean-page": {
+    "body": "<html><body><h1>SYNTHETIC clean page - lab fixture</h1></body></html>",
+    "hasPasswordForm": false,
+    "kind": "page",
+    "title": "SYNTHETIC clean page (fixture)"
+  },
+  "https://example.invalid/synthetic-phish-start": {
+    "kind": "redirect",
+    "location": "https://lab.invalid/synthetic-redirect-2",
+    "note": "SYNTHETIC alternate entry to the same kit chain."
+  },
+  "https://lab.invalid/synthetic-hop-1": {
+    "kind": "redirect",
+    "location": "https://lab.invalid/synthetic-hop-2"
+  },
+  "https://lab.invalid/synthetic-hop-2": {
+    "kind": "redirect",
+    "location": "https://lab.invalid/synthetic-hop-3"
+  },
+  "https://lab.invalid/synthetic-hop-3": {
+    "kind": "redirect",
+    "location": "https://lab.invalid/synthetic-hop-4"
+  },
+  "https://lab.invalid/synthetic-hop-4": {
+    "kind": "redirect",
+    "location": "https://lab.invalid/synthetic-hop-5"
+  },
+  "https://lab.invalid/synthetic-hop-5": {
+    "kind": "redirect",
+    "location": "https://lab.invalid/synthetic-hop-6"
+  },
+  "https://lab.invalid/synthetic-hop-6": {
+    "kind": "redirect",
+    "location": "https://lab.invalid/synthetic-hop-7"
+  },
+  "https://lab.invalid/synthetic-hop-7": {
+    "kind": "redirect",
+    "location": "https://example.invalid/synthetic-clean-page"
+  },
+  "https://lab.invalid/synthetic-loop-a": {
+    "kind": "redirect",
+    "location": "https://lab.invalid/synthetic-loop-b",
+    "note": "SYNTHETIC redirect loop, half A."
+  },
+  "https://lab.invalid/synthetic-loop-b": {
+    "kind": "redirect",
+    "location": "https://lab.invalid/synthetic-loop-a",
+    "note": "SYNTHETIC redirect loop, half B."
+  },
+  "https://lab.invalid/synthetic-redirect-1": {
+    "kind": "redirect",
+    "location": "https://lab.invalid/synthetic-redirect-2",
+    "note": "SYNTHETIC hop 1 of the phishing kit chain."
+  },
+  "https://lab.invalid/synthetic-redirect-2": {
+    "kind": "redirect",
+    "location": "http://192.0.2.10/synthetic-login",
+    "note": "SYNTHETIC hop 2 of the phishing kit chain."
+  },
+  "https://user:pass@example.invalid/synthetic-login": {
+    "body": "<html><body><h1>SYNTHETIC page - lab fixture</h1></body></html>",
+    "hasPasswordForm": false,
+    "kind": "page",
+    "title": "SYNTHETIC page behind a credentialed link (fixture)"
+  }
+}

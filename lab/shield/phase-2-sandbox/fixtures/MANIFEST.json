@@ -1,0 +1,52 @@
+{
+  "files": [
+    {
+      "name": "clean.pdf",
+      "sha256": "d9a541ea0533de2296b599737a0f40a39d018be62fbdda87d30ea10e65d57cc7",
+      "size": 88
+    },
+    {
+      "name": "office-activex.docx",
+      "sha256": "296293de4921b2ba357c3ff480dd1bf3cdc822c24dbfcb38faff2a7994a3a68a",
+      "size": 517
+    },
+    {
+      "name": "office-clean.docx",
+      "sha256": "4e6fd95b1f94190e83102ef93efa2e14396fcc2b5a1f1b82987b123230a98546",
+      "size": 367
+    },
+    {
+      "name": "office-macro.docm",
+      "sha256": "e308afb2499425c223c6531bdbad15602060e5a24d65f056d1102dfb755f1f6c",
+      "size": 503
+    },
+    {
+      "name": "pdf-javascript-launch.pdf",
+      "sha256": "e92f30b61c47233dfaec7f6f0017fe9a7d5d914dac29af93ca542fd817cafed8",
+      "size": 108
+    },
+    {
+      "name": "pdf-javascript.pdf",
+      "sha256": "7952ec87f68a79ee44d491efef286e68ff348b22005abc45e857fe66a716699e",
+      "size": 100
+    }
+  ],
+  "note": "SYNTHETIC fixtures only. Lab-only, defensive, no real malware, no real destinations.",
+  "pages": [
+    "http://192.0.2.10/synthetic-login",
+    "https://example.invalid/synthetic-clean-page",
+    "https://example.invalid/synthetic-phish-start",
+    "https://lab.invalid/synthetic-hop-1",
+    "https://lab.invalid/synthetic-hop-2",
+    "https://lab.invalid/synthetic-hop-3",
+    "https://lab.invalid/synthetic-hop-4",
+    "https://lab.invalid/synthetic-hop-5",
+    "https://lab.invalid/synthetic-hop-6",
+    "https://lab.invalid/synthetic-hop-7",
+    "https://lab.invalid/synthetic-loop-a",
+    "https://lab.invalid/synthetic-loop-b",
+    "https://lab.invalid/synthetic-redirect-1",
+    "https://lab.invalid/synthetic-redirect-2",
+    "https://user:pass@example.invalid/synthetic-login"
+  ]
+}
