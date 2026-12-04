@@ -141,7 +141,7 @@ nothing else.
 - [x] Entry repo built locally (this repo)
 - [ ] Demo video recorded, under 5 minutes (`demo/demo-script.md`)
 - [ ] Demo link added to this README
-- [ ] Repo pushed to public GitHub (Jason's approval — **not done**)
+- [x] Repo pushed to public GitHub (Dec 4, 2026 — all 82 files, 22 commits, batches 1–3)
 - [ ] License chosen for the public repo (Jason's decision — **not done**)
 - [ ] Submission made on HackerEarth before **Jan 17, 2027, 11:59 PM PT**
 
