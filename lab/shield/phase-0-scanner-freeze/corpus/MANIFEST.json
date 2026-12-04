@@ -1,0 +1,394 @@
+{
+  "name": "Domonique Shield \u2014 Phase 0 synthetic corpus",
+  "synthetic_only": true,
+  "note": "All files are synthetic test markers. No real malware, no real payloads, no real personal data, no EICAR. URLs are analyzed with analyzeUrl only and NEVER fetched.",
+  "frozen_scanner": "frozen/security-core.js (see frozen/MANIFEST.md for SHA-256)",
+  "file_cases": 20,
+  "url_cases": 12,
+  "total_cases": 32,
+  "cases": [
+    {
+      "id": "F01",
+      "kind": "file",
+      "filename": "clean.pdf",
+      "sha256": "def9d9e68275dcc4312fe7cfa18b7fc62adf42a98243dd999731c54051a6f4af",
+      "size": 80,
+      "expected_score": 0,
+      "expected_verdict": "low",
+      "expected_findings": [],
+      "why": "Clean synthetic PDF: header only, no markers. Baseline allow case."
+    },
+    {
+      "id": "F02",
+      "kind": "file",
+      "filename": "pdf-javascript.pdf",
+      "sha256": "94439f4a3af0cd9ca2d9713c32ffe45d61c34b339c7a3403983d8c3967c11591",
+      "size": 92,
+      "expected_score": 40,
+      "expected_verdict": "medium",
+      "expected_findings": [
+        "PDF_ACTIVE_SCRIPT"
+      ],
+      "why": "Single PDF marker: /JavaScript scores 40."
+    },
+    {
+      "id": "F03",
+      "kind": "file",
+      "filename": "pdf-launch.pdf",
+      "sha256": "bd2b3164420db5fb3704b9769b136bb0f6f324c64f022d2d47c640e6423529cb",
+      "size": 88,
+      "expected_score": 60,
+      "expected_verdict": "high",
+      "expected_findings": [
+        "PDF_LAUNCH_ACTION"
+      ],
+      "why": "Single PDF marker: /Launch scores 60."
+    },
+    {
+      "id": "F04",
+      "kind": "file",
+      "filename": "pdf-openaction.pdf",
+      "sha256": "75b5f5e20a19c4337d45a6f4384f752e6e40802219b6c7f0c5912b6723999726",
+      "size": 92,
+      "expected_score": 25,
+      "expected_verdict": "medium",
+      "expected_findings": [
+        "PDF_OPEN_ACTION"
+      ],
+      "why": "Single PDF marker: /OpenAction scores 25."
+    },
+    {
+      "id": "F05",
+      "kind": "file",
+      "filename": "pdf-embeddedfile.pdf",
+      "sha256": "bf2a1b9213540104477f32cb9d59d0f789681d45039132204a8b83ff8182c4b9",
+      "size": 94,
+      "expected_score": 35,
+      "expected_verdict": "medium",
+      "expected_findings": [
+        "PDF_EMBEDDED_FILE"
+      ],
+      "why": "Single PDF marker: /EmbeddedFile scores 35."
+    },
+    {
+      "id": "F06",
+      "kind": "file",
+      "filename": "pdf-richmedia.pdf",
+      "sha256": "3309aa94f0f684bc8337b3cd6e47a0aa29c1456d4c0d1266913ee89f81fb5c4a",
+      "size": 91,
+      "expected_score": 20,
+      "expected_verdict": "medium",
+      "expected_findings": [
+        "PDF_RICH_MEDIA"
+      ],
+      "why": "Single PDF marker: /RichMedia scores 20 \u2014 the medium threshold exactly."
+    },
+    {
+      "id": "F07",
+      "kind": "file",
+      "filename": "pdf-javascript-launch.pdf",
+      "sha256": "5ef917ffc5e354b93a8dbebf449e36898526291daa7e4df615ccc51375af6c07",
+      "size": 100,
+      "expected_score": 100,
+      "expected_verdict": "quarantine",
+      "expected_findings": [
+        "PDF_ACTIVE_SCRIPT",
+        "PDF_LAUNCH_ACTION"
+      ],
+      "why": "Combined PDF markers: 40 + 60 = 100 (capped at 100). Quarantine."
+    },
+    {
+      "id": "F08",
+      "kind": "file",
+      "filename": "pdf-openaction-embeddedfile.pdf",
+      "sha256": "a1289f3d1ded94a12d9e6d19edeb6b47309cd8fc306a2059766e6ea3ddc823a1",
+      "size": 106,
+      "expected_score": 60,
+      "expected_verdict": "high",
+      "expected_findings": [
+        "PDF_OPEN_ACTION",
+        "PDF_EMBEDDED_FILE"
+      ],
+      "why": "Combined PDF markers: 25 + 35 = 60. High."
+    },
+    {
+      "id": "F09",
+      "kind": "file",
+      "filename": "exe-disguised-as-docx.docx",
+      "sha256": "014b8ce9fed0aaf124de966f635da95bf7025bee91d1a1c12d6ff5854eba3307",
+      "size": 64,
+      "expected_score": 100,
+      "expected_verdict": "quarantine",
+      "expected_findings": [
+        "TYPE_MISMATCH_EXECUTABLE",
+        "EXECUTABLE_CONTENT"
+      ],
+      "why": "MZ magic bytes with a .docx name: disguise 30 + executable 70 = 100."
+    },
+    {
+      "id": "F10",
+      "kind": "file",
+      "filename": "exe-named.exe",
+      "sha256": "014b8ce9fed0aaf124de966f635da95bf7025bee91d1a1c12d6ff5854eba3307",
+      "size": 64,
+      "expected_score": 70,
+      "expected_verdict": "high",
+      "expected_findings": [
+        "EXECUTABLE_CONTENT"
+      ],
+      "why": "MZ magic bytes with a matching .exe name: executable content 70, no disguise flag."
+    },
+    {
+      "id": "F11",
+      "kind": "file",
+      "filename": "pdf-disguised-as-txt.txt",
+      "sha256": "def9d9e68275dcc4312fe7cfa18b7fc62adf42a98243dd999731c54051a6f4af",
+      "size": 80,
+      "expected_score": 20,
+      "expected_verdict": "medium",
+      "expected_findings": [
+        "TYPE_MISMATCH_PDF"
+      ],
+      "why": "PDF bytes with a .txt name: type mismatch 20, no content markers."
+    },
+    {
+      "id": "F12",
+      "kind": "file",
+      "filename": "office-macro.docm",
+      "sha256": "bd343d81f8d6485a333330716e034028c26fd9b90405c2d08f660b5c03479a10",
+      "size": 612,
+      "expected_score": 55,
+      "expected_verdict": "high",
+      "expected_findings": [
+        "OFFICE_MACRO_PROJECT"
+      ],
+      "why": "Office ZIP containing word/vbaProject.bin: macro project 55."
+    },
+    {
+      "id": "F13",
+      "kind": "file",
+      "filename": "office-activex.docx",
+      "sha256": "fbe38af971006bb11175d717b02c2e48fd7b36c13d13ec03531d85be38079ef7",
+      "size": 623,
+      "expected_score": 45,
+      "expected_verdict": "medium",
+      "expected_findings": [
+        "OFFICE_ACTIVEX"
+      ],
+      "why": "Office ZIP containing a word/activeX/ entry: ActiveX 45."
+    },
+    {
+      "id": "F14",
+      "kind": "file",
+      "filename": "office-embeddings.docx",
+      "sha256": "32280097fae4015f032e830158de1cfca535d56f1e9847cf5594e78ffd7fddbe",
+      "size": 625,
+      "expected_score": 35,
+      "expected_verdict": "medium",
+      "expected_findings": [
+        "OFFICE_EMBEDDED_OBJECT"
+      ],
+      "why": "Office ZIP containing a word/embeddings/ entry: embedded object 35."
+    },
+    {
+      "id": "F15",
+      "kind": "file",
+      "filename": "office-external-content.docx",
+      "sha256": "69b835968f2a0b49cb2c2b40f51b738bb4acf86180d9a0b6d0e0098dc192753a",
+      "size": 673,
+      "expected_score": 25,
+      "expected_verdict": "medium",
+      "expected_findings": [
+        "OFFICE_EXTERNAL_CONTENT"
+      ],
+      "why": "Office ZIP whose .rels references external content (TargetMode=External): 25."
+    },
+    {
+      "id": "F16",
+      "kind": "file",
+      "filename": "office-dde-field.docx",
+      "sha256": "982cd1830e0b86b9cdd2b3906da997e1d2c765a089cb55afebc7e277c9875fa8",
+      "size": 476,
+      "expected_score": 35,
+      "expected_verdict": "medium",
+      "expected_findings": [
+        "OFFICE_DYNAMIC_FIELD"
+      ],
+      "why": "Office ZIP whose document.xml contains a DDEAUTO field instruction: 35."
+    },
+    {
+      "id": "F17",
+      "kind": "file",
+      "filename": "office-clean.docx",
+      "sha256": "4adcd90efdab8ce09052e6f2c7c6057a689d8836336acfae2b93b68ce1c9c4e3",
+      "size": 455,
+      "expected_score": 0,
+      "expected_verdict": "low",
+      "expected_findings": [],
+      "why": "Clean Office ZIP: no macros, no ActiveX, no embeddings, no external refs."
+    },
+    {
+      "id": "F18",
+      "kind": "file",
+      "filename": "plain-text.txt",
+      "sha256": "d06ebba2b069bafc6846b1815ed4e86fcc63368ecfe2ee11654917cad056114b",
+      "size": 50,
+      "expected_score": 0,
+      "expected_verdict": "low",
+      "expected_findings": [],
+      "why": "Unknown type, plain text. Baseline allow case."
+    },
+    {
+      "id": "F19",
+      "kind": "file",
+      "filename": "near-empty.bin",
+      "sha256": "a2029ede7eea31815dda85486abfbccc2d13c0635ff67f2b3573cb6482be7008",
+      "size": 3,
+      "expected_score": 0,
+      "expected_verdict": "low",
+      "expected_findings": [],
+      "why": "Near-empty file (3 bytes). Unknown type, no findings. Edge case."
+    },
+    {
+      "id": "F20",
+      "kind": "file",
+      "filename": "office-macro-activex.docm",
+      "sha256": "51b9e7d26908da1e7cc673e5e0a7b730a3ad4628f6aef9fef6f52adbb5d212a6",
+      "size": 780,
+      "expected_score": 100,
+      "expected_verdict": "quarantine",
+      "expected_findings": [
+        "OFFICE_MACRO_PROJECT",
+        "OFFICE_ACTIVEX"
+      ],
+      "why": "Combined Office risks: macro project 55 + ActiveX 45 = 100. Quarantine."
+    },
+    {
+      "id": "U01",
+      "kind": "url",
+      "url": "https://example.com/about",
+      "expected_score": 0,
+      "expected_verdict": "low",
+      "expected_findings": [],
+      "why": "Clean HTTPS URL. Baseline allow case. Never fetched."
+    },
+    {
+      "id": "U02",
+      "kind": "url",
+      "url": "http://example.com/about",
+      "expected_score": 0,
+      "expected_verdict": "low",
+      "expected_findings": [],
+      "why": "Plain HTTP is allowed by the scanner (only non-HTTP(S) schemes score). No finding."
+    },
+    {
+      "id": "U03",
+      "kind": "url",
+      "url": "javascript:alert(1)",
+      "expected_score": 80,
+      "expected_verdict": "quarantine",
+      "expected_findings": [
+        "UNSAFE_URL_SCHEME"
+      ],
+      "why": "javascript: scheme scores 80. Analyzed as text only, never executed."
+    },
+    {
+      "id": "U04",
+      "kind": "url",
+      "url": "ftp://example.com/file.txt",
+      "expected_score": 80,
+      "expected_verdict": "quarantine",
+      "expected_findings": [
+        "UNSAFE_URL_SCHEME"
+      ],
+      "why": "ftp: scheme scores 80. Never fetched."
+    },
+    {
+      "id": "U05",
+      "kind": "url",
+      "url": "https://user:pass@example.com/login",
+      "expected_score": 35,
+      "expected_verdict": "medium",
+      "expected_findings": [
+        "URL_EMBEDDED_CREDENTIALS"
+      ],
+      "why": "URL embeds credentials (synthetic user/pass). Scores 35."
+    },
+    {
+      "id": "U06",
+      "kind": "url",
+      "url": "https://xn--exmple-cua.com/",
+      "expected_score": 20,
+      "expected_verdict": "medium",
+      "expected_findings": [
+        "URL_PUNYCODE"
+      ],
+      "why": "Punycode hostname (xn--) scores 20. Never fetched."
+    },
+    {
+      "id": "U07",
+      "kind": "url",
+      "url": "http://192.0.2.10/login",
+      "expected_score": 20,
+      "expected_verdict": "medium",
+      "expected_findings": [
+        "URL_IP_HOST"
+      ],
+      "why": "Raw IP host scores 20. 192.0.2.10 is TEST-NET-1, reserved for documentation. Never fetched."
+    },
+    {
+      "id": "U08",
+      "kind": "url",
+      "url": "https://example.com/reset?token=SYNTHETIC-TOKEN-123&next=https://example.com/home",
+      "expected_score": 0,
+      "expected_verdict": "low",
+      "expected_findings": [],
+      "why": "KNOWN SCANNER GAP (documented, not a failure): the frozen scanner has NO path/query rule, so a suspicious-looking path/query scores 0. Expected low is the honest expectation for this build; the gap is recorded in PHASE-0-RESULT.md."
+    },
+    {
+      "id": "U09",
+      "kind": "url",
+      "url": "https://admin:secret@203.0.113.5/admin",
+      "expected_score": 55,
+      "expected_verdict": "high",
+      "expected_findings": [
+        "URL_EMBEDDED_CREDENTIALS",
+        "URL_IP_HOST"
+      ],
+      "why": "Combined URL risks: credentials 35 + raw IP 20 = 55. 203.0.113.5 is TEST-NET-3. Never fetched."
+    },
+    {
+      "id": "U10",
+      "kind": "url",
+      "url": "https://xn--nxasmq6b.example.invalid/",
+      "expected_score": 20,
+      "expected_verdict": "medium",
+      "expected_findings": [
+        "URL_PUNYCODE"
+      ],
+      "why": "Punycode label inside the hostname scores 20. .invalid TLD is reserved, never resolvable."
+    },
+    {
+      "id": "U11",
+      "kind": "url",
+      "url": ":::not-a-url:::",
+      "expected_score": 60,
+      "expected_verdict": "high",
+      "expected_findings": [
+        "INVALID_URL"
+      ],
+      "why": "Unparseable URL scores 60."
+    },
+    {
+      "id": "U12",
+      "kind": "url",
+      "url": "data:text/html,SYNTHETIC",
+      "expected_score": 80,
+      "expected_verdict": "quarantine",
+      "expected_findings": [
+        "UNSAFE_URL_SCHEME"
+      ],
+      "why": "data: scheme scores 80. Analyzed as text only, never executed or rendered."
+    }
+  ]
+}
