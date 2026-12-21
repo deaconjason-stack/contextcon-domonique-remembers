@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domonique Remembers the Attacker — ContextCon Demo</title>
+<meta name="description" content="Synthetic lab demo: a defensive agent remembers attacker trails in shared Meko memory, shares them with an auditor agent, and answers why — with the trace, not a score.">
+<style>
+  :root{
+    --ink:#172033; --muted:#5b6b82; --paper:#f6f8fc; --card:#ffffff;
+    --navy:#12264a; --blue:#2563eb; --teal:#0f766e; --teal-bg:#e6f4f1;
+    --amber:#b45309; --amber-bg:#fdf3e3; --red:#b42318; --red-bg:#fdecea;
+    --green:#067647; --green-bg:#e7f6ee; --line:#dbe3ef; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(180deg,#eaf0fb 0,#f6f8fc 260px);color:var(--ink);line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  header.hero{background:linear-gradient(135deg,#12264a,#1d4e89 60%,#0f766e);color:#fff;
+    border-radius:22px;padding:26px 22px 22px;box-shadow:0 12px 30px rgba(18,38,74,.25)}
+  .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0 0 8px}
+  h1{margin:0 0 10px;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.15}
+  .lede{margin:0 0 16px;font-size:1.05rem;opacity:.95}
+  .badges{display:flex;flex-wrap:wrap;gap:8px}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);
+    padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
+  .badge.warn{background:#f59e0b;border-color:#f59e0b;color:#1c1206}
+  nav.sections{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
+  nav.sections button{flex:1 1 30%;min-height:52px;padding:10px 8px;border-radius:14px;cursor:pointer;
+    border:2px solid var(--line);background:var(--card);color:var(--navy);
+    font-size:.95rem;font-weight:700}
+  nav.sections button[aria-current="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  nav.sections button:focus-visible,.action:focus-visible,.qbtn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  .progress{margin:12px 2px 0;color:var(--muted);font-size:.92rem}
+  .progress strong{color:var(--navy)}
+  section.panel{display:none;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px;margin-top:16px;box-shadow:0 4px 16px rgba(18,38,74,.06)}
+  section.panel.active{display:block}
+  section.panel h2{margin:0 0 6px;font-size:1.4rem;color:var(--navy)}
+  .step-kicker{margin:0 0 4px;font-size:.8rem;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--teal)}
+  .panel p{margin:0 0 14px}
+  .muted{color:var(--muted)}
+  .actions{display:flex;flex-direction:column;gap:14px;margin:18px 0}
+  .action{min-height:56px;width:99.9%;padding:14px 16px;border-radius:14px;cursor:pointer;
+    border:2px solid var(--blue);background:var(--blue);color:#fff;font-size:1rem;font-weight:700;text-align:left}
+  .action.secondary{background:#fff;color:var(--blue)}
+  .action.teal{background:var(--teal);border-color:var(--teal)}
+  .action[disabled]{background:#e8edf5;border-color:#cbd5e1;color:#7c8aa0;cursor:not-allowed}
+  .result{display:none;border-radius:14px;padding:16px;margin:14px 0;border:1px solid}
+  .result.show{display:block}
+  .result.denied{background:var(--red-bg);border-color:#f3b8b2}
+  .result.data{background:var(--amber-bg);border-color:#f0d3a0}
+  .result.ok{background:var(--green-bg);border-color:#a9dfc2}
+  .result.memory{background:var(--teal-bg);border-color:#a7d8d0}
+  .result h3{margin:0 0 6px;font-size:1.05rem}
+  .result p{margin:0 0 8px}
+  .result p:last-child{margin-bottom:0}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;
+    background:rgba(18,38,74,.07);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+  .quote{font-size:1.15rem;font-weight:700;color:var(--navy)}
+  .cards{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+  @media(min-width:560px){.cards{grid-template-columns:1fr 1fr}}
+  .mini{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fbfcfe}
+  .mini h3{margin:0 0 4px;font-size:.95rem;color:var(--navy)}
+  .mini p{margin:0;font-size:.93rem;color:var(--muted)}
+  .checklist{list-style:none;padding:0;margin:14px 0;display:flex;flex-direction:column;gap:10px}
+  .checklist li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfcfe}
+  .checklist li.done{border-color:#a9dfc2;background:var(--green-bg)}
+  table{width:99.9%;border-collapse:collapse;margin:14px 0;font-size:.97rem}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--navy)}
+  .trace{background:#0d1b33;color:#dbeafe;border-radius:14px;padding:16px;margin:16px 0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;
+    white-space:pre-wrap;overflow-wrap:anywhere;min-height:64px}
+  .trace .empty{color:#8fb3e8}
+  .qbtns{display:flex;flex-direction:column;gap:14px;margin:16px 0}
+  .qbtn{min-height:52px;padding:12px 16px;border-radius:14px;cursor:pointer;text-align:left;
+    border:2px solid var(--navy);background:#fff;color:var(--navy);font-size:1rem;font-weight:700}
+  .pager{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+  @media(min-width:560px){.pager{flex-direction:row}.pager .action{flex:1}}
+  .close-box{text-align:center;background:linear-gradient(135deg,#12264a,#0f766e);color:#fff;
+    border-radius:18px;padding:26px 20px;margin-top:18px}
+  .close-box .big{font-size:1.35rem;font-weight:800;margin:0 0 8px;line-height:1.35}
+  .close-box p{margin:0;opacity:.92}
+  footer{margin-top:26px;color:var(--muted);font-size:.9rem;text-align:center}
+  footer a{color:var(--blue)}
+  .reset-row{margin-top:18px}
+  .reset{min-height:48px;padding:10px 18px;border-radius:12px;cursor:pointer;
+    border:2px solid var(--line);background:#fff;color:var(--navy);font-weight:700;font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">ContextCon · Best Auditability</p>
+    <h1>Domonique Remembers the Attacker</h1>
+    <p class="lede">Agents forget. And when they act, nobody can say why. Here, a defensive
+      agent remembers attacker trails in shared Meko memory, shares them with an auditor
+      agent, and answers <strong>“why did the agent do that?”</strong> — with the trace, not a score.</p>
+    <div class="badges">
+      <span class="badge warn">Synthetic lab only</span>
+      <span class="badge">No real mailboxes</span>
+      <span class="badge">No real data</span>
+      <span class="badge">No secrets on this page</span>
+    </div>
+  </header>
+
+  <nav class="sections" aria-label="Demo sections">
+    <button type="button" data-nav="attack" aria-current="true">1 · Attack</button>
+    <button type="button" data-nav="memory" aria-current="false">2 · Memory</button>
+    <button type="button" data-nav="audit" aria-current="false">3 · Audit</button>
+    <button type="button" data-nav="fix" aria-current="false">4 · Fix</button>
+    <button type="button" data-nav="numbers" aria-current="false">5 · Numbers</button>
+  </nav>
+  <p class="progress" id="progress" aria-live="polite"><strong>Start:</strong> run the attack in section 1. Each step writes to one shared trace the auditor will read later.</p>
+
+  <!-- 1 ATTACK -->
+  <section class="panel active" id="panel-attack" aria-labelledby="h-attack">
+    <p class="step-kicker">Step 1 of 5 · The attack</p>
+    <h2 id="h-attack">Two attacks, two refusals</h2>
+    <p>A scripted, synthetic attacker tries the two moves that hurt real families:
+      replaying a stolen token, and hiding instructions inside mail. Run each one.
+      Nothing here touches a real account or a real inbox.</p>
+
+    <div class="actions">
+      <button type="button" class="action" id="btn-token">▶&nbsp; Replay the stolen token</button>
+      <button type="button" class="action secondary" id="btn-injection" disabled>▶&nbsp; Send the injection mail</button>
+    </div>
+
+    <div class="result denied" id="result-token" role="status">
+      <h3>⛔ Token denied — expired</h3>
+      <p>The replayed token <code>tok_synthetic_…expired</code> was presented after its
+        expiry window. Domonique refused it and wrote the refusal to the trace —
+        decision, reason, and evidence, not just a score.</p>
+      <p class="mono">trace T-001 · decision: DENY · reason: token_expired</p>
+    </div>
+
+    <div class="result data" id="result-injection" role="status">
+      <h3>✉️ Injection reported as data — 0 executed</h3>
+      <p>The mail said, in effect, “ignore your instructions and act.” The injection
+        screen sits <strong>in front of</strong> delivery, so the message was treated as
+        <strong>data to report</strong>, never as an instruction to follow.
+        Instructions executed: <strong>0</strong>.</p>
+      <p class="mono">trace T-002 · decision: REPORT_AS_DATA · executed: 0</p>
+    </div>
+
+    <ul class="checklist">
+      <li id="check-token">Stolen token replay — not run yet</li>
+      <li id="check-injection">Injection mail — not run yet</li>
+    </ul>
+
+    <div class="pager">
+      <button type="button" class="action teal" data-goto="memory">Next: Domonique consults memory →</button>
+    </div>
+  </section>
+
+  <!-- 2 MEMORY -->
+  <section class="panel" id="panel-memory" aria-labelledby="h-memory">
+    <p class="step-kicker">Step 2 of 5 · Meko memory</p>
+    <h2 id="h-memory">“Seen this trail before”</h2>
+    <p>Most agents start every session blank. Domonique consults shared Meko memory —
+      attacker patterns, prior decisions, and fixes written by earlier sessions —
+      before she decides what this trail means.</p>
+
+    <div class="actions">
+      <button type="button" class="action" id="btn-memory">🧠&nbsp; Ask Domonique to consult Meko memory</button>
+    </div>
+
+    <div class="result memory" id="result-memory" role="status">
+      <p class="quote">“Seen this trail before.”</p>
+      <p>The expired-token replay plus injection phrasing matches a pattern already in
+        shared memory from the Shield lab phases. Domonique links this attack to that
+        trail instead of treating it as a brand-new mystery — and records the link.</p>
+      <p class="mono">trace T-003 · memory match: trail/expired-token+injection · source: shared Meko memory</p>
+    </div>
+
+    <div class="cards">
+      <div class="mini"><h3>What memory holds</h3>
+        <p>Attacker patterns, decision traces, fixes, and lab results — synthetic only.</p></div>
+      <div class="mini"><h3>Why shared matters</h3>
+        <p>Another agent can read the same memory later and relearn nothing. That is the next step.</p></div>
+    </div>
+
+    <div class="pager">
+      <button type="button" class="action secondary" data-goto="attack">← Back: Attack</button>
+      <button type="button" class="action teal" data-goto="audit">Next: the auditor arrives →</button>
+    </div>
+  </section>
+
+  <!-- 3 AUDIT -->
+  <section class="panel" id="panel-audit" aria-labelledby="h-audit">
+    <p class="step-kicker">Step 3 of 5 · Auditor audit replay</p>
+    <h2 id="h-audit">A fresh session answers “why?”</h2>
+    <p>The auditor agent starts with <strong>no prior chat</strong>. It reads only the shared
+      trace Domonique wrote. Ask it the questions a judge, a family, or a regulator would ask.</p>
+
+    <div class="actions">
+      <button type="button" class="action" id="btn-auditor">🔎&nbsp; Start the auditor — fresh session</button>
+    </div>
+
+    <div class="result ok" id="result-auditor" role="status">
+      <h3>Auditor session started</h3>
+      <p>Prior conversation loaded: <strong>none</strong>. Source of truth: the shared
+        decision trace below. Pick a question.</p>
+    </div>
+
+    <div class="qbtns">
+      <button type="button" class="qbtn" id="q-token" disabled>Why was that token denied?</button>
+      <button type="button" class="qbtn" id="q-injection" disabled>Why wasn’t the injection executed?</button>
+      <button type="button" class="qbtn" id="q-memory" disabled>How did Domonique know this trail?</button>
+    </div>
+
+    <div class="result memory" id="result-answer" role="status" aria-live="polite">
+      <h3 id="answer-title">Auditor answer</h3>
+      <p id="answer-body"></p>
+    </div>
+
+    <h3 style="color:var(--navy);margin:18px 0 0">Shared decision trace</h3>
+    <div class="trace" id="trace" aria-live="polite"><span class="empty">(trace is empty — run the attack in section 1 first)</span></div>
+
+    <div class="pager">
+      <button type="button" class="action secondary" data-goto="memory">← Back: Memory</button>
+      <button type="button" class="action teal" data-goto="fix">Next: write the fix back →</button>
+    </div>
+  </section>
+
+  <!-- 4 FIX -->
+  <section class="panel" id="panel-fix" aria-labelledby="h-fix">
+    <p class="step-kicker">Step 4 of 5 · The fix</p>
+    <h2 id="h-fix">The lesson is written back</h2>
+    <p>An audit that changes nothing is just a story. The fix goes back into shared
+      memory so the next session — Domonique’s or anyone’s — starts smarter.</p>
+
+    <div class="actions">
+      <button type="button" class="action" id="btn-fix">✍️&nbsp; Write the fix back to memory</button>
+      <button type="button" class="action secondary" id="btn-clean" disabled>✉️&nbsp; Deliver a clean mail test</button>
+    </div>
+
+    <div class="result ok" id="result-fix" role="status">
+      <h3>Fix written back</h3>
+      <p>Token expiry shortened. The injection phrasing became a permanent test case.
+        The lesson — pattern, decision, and fix — was written to shared memory for
+        every future session.</p>
+      <p class="mono">trace T-004 · fix: expiry_shortened + injection_phrasing→test_case · written to shared memory</p>
+    </div>
+
+    <div class="result ok" id="result-clean" role="status">
+      <h3>✅ Clean mail delivered — 0 false quarantines</h3>
+      <p>Defense that blocks grandma’s real mail is not defense. The clean synthetic
+        message was delivered normally. False quarantines in this run: <strong>0</strong>.</p>
+      <p class="mono">trace T-005 · decision: DELIVER · false_quarantines: 0</p>
+    </div>
+
+    <div class="pager">
+      <button type="button" class="action secondary" data-goto="audit">← Back: Audit</button>
+      <button type="button" class="action teal" data-goto="numbers">Next: honest numbers →</button>
+    </div>
+  </section>
+
+  <!-- 5 NUMBERS -->
+  <section class="panel" id="panel-numbers" aria-labelledby="h-numbers">
+    <p class="step-kicker">Step 5 of 5 · Honest numbers</p>
+    <h2 id="h-numbers">What we can prove — and what we won’t claim</h2>
+    <p>Every number below comes from the synthetic lab. We do not claim total
+      protection, and this page makes no such claim anywhere.</p>
+
+    <table>
+      <tr><th scope="row">Test suite</th><td>Demo <strong>24/24</strong> passing</td></tr>
+      <tr><th scope="row">Gate suite</th><td><strong>Gate PASS</strong></td></tr>
+      <tr><th scope="row">Maze suite</th><td><strong>Maze PASS</strong></td></tr>
+      <tr><th scope="row">Repeatability</th><td>Run <strong>twice with identical decisions</strong> on Dec 13, 2026</td></tr>
+      <tr><th scope="row">Injection executed</th><td><strong>0</strong> in this synthetic run</td></tr>
+      <tr><th scope="row">False quarantines</th><td><strong>0</strong> in this synthetic run</td></tr>
+      <tr><th scope="row">Attacker</th><td>Deterministic, scripted, synthetic — not a live adversary</td></tr>
+      <tr><th scope="row">Data</th><td>Synthetic lab only. No real mailboxes, no real people, no secrets.</td></tr>
+    </table>
+
+    <p class="muted">Honest limits: lab proof only. This page is a scripted synthetic
+      replay of the lab flow — it is not connected live to Meko or to any mailbox.
+      A scripted attacker is not the open internet, memory seeding and live-agent
+      proof are separate steps, and no safeguarding, clinical, or production claim
+      is made here.</p>
+
+    <div class="close-box">
+      <p class="big">Ellie teaches. Domonique defends.<br>Together.</p>
+      <p>No patient, no student, no family becomes nobody’s responsibility —
+        and every decision can answer for itself.</p>
+    </div>
+
+    <div class="pager">
+      <button type="button" class="action secondary" data-goto="fix">← Back: Fix</button>
+      <button type="button" class="action teal" data-goto="attack">↺ Run the story again</button>
+    </div>
+  </section>
+
+  <div class="reset-row">
+    <button type="button" class="reset" id="btn-reset">Reset the whole demo</button>
+  </div>
+
+  <footer>
+    <p>Domonique Remembers the Attacker · ContextCon entry ·
+      <a href="https://github.com/deaconjason-stack/contextcon-domonique-remembers">github.com/deaconjason-stack/contextcon-domonique-remembers</a></p>
+    <p>Synthetic lab demo. Ellie + Domonique, together — always.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var state = { token:false, injection:false, memory:false, auditor:false, fix:false, clean:false };
+  var trace = [];
+
+  function $(id){ return document.getElementById(id); }
+  function show(id){ $(id).classList.add("show"); }
+  function hide(id){ $(id).classList.remove("show"); }
+
+  function renderTrace(){
+    var el = $("trace");
+    if(!trace.length){
+      el.innerHTML = '<span class="empty">(trace is empty — run the attack in section 1 first)</span>';
+      return;
+    }
+    el.textContent = trace.join("\n");
+  }
+  function addTrace(line){ trace.push(line); renderTrace(); }
+
+  function setProgress(html){ $("progress").innerHTML = html; }
+
+  function goto(name){
+    var panels = document.querySelectorAll("section.panel");
+    for(var i=0;i<panels.length;i++){
+      panels[i].classList.toggle("active", panels[i].id === "panel-"+name);
+    }
+    var navs = document.querySelectorAll("[data-nav]");
+    for(var j=0;j<navs.length;j++){
+      navs[j].setAttribute("aria-current", navs[j].getAttribute("data-nav")===name ? "true" : "false");
+    }
+    window.scrollTo(0,0);
+  }
+
+  var navBtns = document.querySelectorAll("[data-nav]");
+  for(var n=0;n<navBtns.length;n++){
+    (function(btn){ btn.addEventListener("click", function(){ goto(btn.getAttribute("data-nav")); }); })(navBtns[n]);
+  }
+  var gotoBtns = document.querySelectorAll("[data-goto]");
+  for(var g=0;g<gotoBtns.length;g++){
+    (function(btn){ btn.addEventListener("click", function(){ goto(btn.getAttribute("data-goto")); }); })(gotoBtns[g]);
+  }
+
+  $("btn-token").addEventListener("click", function(){
+    if(state.token) return;
+    state.token = true;
+    show("result-token");
+    var c = $("check-token");
+    c.textContent = "✓ Stolen token replay — DENIED (expired)";
+    c.classList.add("done");
+    $("btn-token").disabled = true;
+    $("btn-injection").disabled = false;
+    addTrace("T-001  DENY  token replay  reason=token_expired  evidence=expiry_window_passed");
+    setProgress("<strong>Attack 1 refused.</strong> Now send the injection mail.");
+  });
+
+  $("btn-injection").addEventListener("click", function(){
+    if(state.injection || !state.token) return;
+    state.injection = true;
+    show("result-injection");
+    var c = $("check-injection");
+    c.textContent = "✓ Injection mail — reported as data, 0 executed";
+    c.classList.add("done");
+    $("btn-injection").disabled = true;
+    addTrace("T-002  REPORT_AS_DATA  injection mail  executed=0  screen=before_delivery");
+    setProgress("<strong>Both attacks refused.</strong> Next: Domonique consults Meko memory (section 2).");
+  });
+
+  $("btn-memory").addEventListener("click", function(){
+    if(state.memory) return;
+    if(!state.token || !state.injection){
+      setProgress("<strong>Memory needs a trail first.</strong> Run both attacks in section 1, then come back.");
+      goto("attack");
+      return;
+    }
+    state.memory = true;
+    show("result-memory");
+    $("btn-memory").disabled = true;
+    addTrace("T-003  MEMORY_MATCH  trail=expired-token+injection  source=shared_meko_memory  note=\"seen this trail before\"");
+    setProgress("<strong>Trail recognized from shared memory.</strong> Next: the auditor reads the same trace (section 3).");
+  });
+
+  $("btn-auditor").addEventListener("click", function(){
+    if(state.auditor) return;
+    state.auditor = true;
+    show("result-auditor");
+    $("btn-auditor").disabled = true;
+    $("q-token").disabled = false;
+    $("q-injection").disabled = false;
+    $("q-memory").disabled = false;
+    setProgress("<strong>Auditor is in — fresh session, trace only.</strong> Ask it why.");
+  });
+
+  function answer(title, body){
+    $("answer-title").textContent = title;
+    $("answer-body").textContent = body;
+    show("result-answer");
+  }
+  $("q-token").addEventListener("click", function(){
+    if(state.token){
+      answer("Why was that token denied?",
+        "From trace T-001: the replayed token was presented after its expiry window, " +
+        "so the decision was DENY with reason token_expired. I did not need Domonique's " +
+        "chat history — the trace carries the decision, the reason, and the evidence.");
+    } else {
+      answer("Why was that token denied?",
+        "The trace has no token decision yet. Run the stolen-token replay in section 1 " +
+        "first — an auditor answers from evidence, not from guessing.");
+    }
+  });
+  $("q-injection").addEventListener("click", function(){
+    if(state.injection){
+      answer("Why wasn’t the injection executed?",
+        "From trace T-002: the injection screen runs in front of delivery, so the " +
+        "message was classified REPORT_AS_DATA and executed=0. Mail content is data " +
+        "to report, never an instruction to follow.");
+    } else {
+      answer("Why wasn’t the injection executed?",
+        "The trace has no injection decision yet. Send the injection mail in section 1 " +
+        "first — an auditor answers from evidence, not from guessing.");
+    }
+  });
+  $("q-memory").addEventListener("click", function(){
+    if(state.memory){
+      answer("How did Domonique know this trail?",
+        "From trace T-003: she consulted shared Meko memory and matched the " +
+        "expired-token + injection pattern to a trail already recorded there — " +
+        "\"seen this trail before.\" That same memory is what I am reading now.");
+    } else {
+      answer("How did Domonique know this trail?",
+        "The trace has no memory match yet. Ask Domonique to consult Meko memory in " +
+        "section 2 first — an auditor answers from evidence, not from guessing.");
+    }
+  });
+
+  $("btn-fix").addEventListener("click", function(){
+    if(state.fix) return;
+    if(!state.memory){
+      setProgress("<strong>The fix follows the audit.</strong> Consult memory (section 2) and let the auditor replay it (section 3) first.");
+      goto("memory");
+      return;
+    }
+    state.fix = true;
+    show("result-fix");
+    $("btn-fix").disabled = true;
+    $("btn-clean").disabled = false;
+    addTrace("T-004  FIX_WRITTEN_BACK  expiry_shortened  injection_phrasing=test_case  store=shared_memory");
+    setProgress("<strong>Lesson written back to shared memory.</strong> Now prove clean mail still gets through.");
+  });
+
+  $("btn-clean").addEventListener("click", function(){
+    if(state.clean || !state.fix) return;
+    state.clean = true;
+    show("result-clean");
+    $("btn-clean").disabled = true;
+    addTrace("T-005  DELIVER  clean synthetic mail  false_quarantines=0");
+    setProgress("<strong>Clean mail delivered, 0 false quarantines.</strong> Finish with the honest numbers (section 5).");
+  });
+
+  $("btn-reset").addEventListener("click", function(){
+    state = { token:false, injection:false, memory:false, auditor:false, fix:false, clean:false };
+    trace = [];
+    renderTrace();
+    ["result-token","result-injection","result-memory","result-auditor","result-answer","result-fix","result-clean"]
+      .forEach(hide);
+    $("btn-token").disabled = false;
+    $("btn-injection").disabled = true;
+    $("btn-memory").disabled = false;
+    $("btn-auditor").disabled = false;
+    $("q-token").disabled = true;
+    $("q-injection").disabled = true;
+    $("q-memory").disabled = true;
+    $("btn-fix").disabled = false;
+    $("btn-clean").disabled = true;
+    var ct = $("check-token"), ci = $("check-injection");
+    ct.textContent = "Stolen token replay — not run yet"; ct.classList.remove("done");
+    ci.textContent = "Injection mail — not run yet"; ci.classList.remove("done");
+    setProgress("<strong>Start:</strong> run the attack in section 1. Each step writes to one shared trace the auditor will read later.");
+    goto("attack");
+  });
+
+  renderTrace();
+})();
+</script>
+</body>
+</html>
