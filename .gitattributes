@@ -1,0 +1,18 @@
+# Keep text files LF on every platform (incl. Windows clones with
+# core.autocrlf=true) so shell scripts run and hashes stay stable.
+* text=auto eol=lf
+
+# Hash-verified synthetic fixtures must never get line-ending conversion.
+# A CRLF rewrite corrupts e.g. clean.pdf and breaks the manifest hashes.
+*.pdf binary
+*.docx binary
+*.docm binary
+*.exe binary
+*.bin binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+lab/shield/phase-0-scanner-freeze/corpus/cases/** binary
+lab/shield/phase-2-sandbox/fixtures/files/** binary
