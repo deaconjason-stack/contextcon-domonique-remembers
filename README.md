@@ -50,8 +50,13 @@ datapack (`meko_default_datapack`):
    phrasing added as a new test case, and the lesson written back
    into Meko memory so the next agent starts smarter.
 
-Demo video: _TODO — add the link after recording (under 5 minutes,
-see `demo/demo-script.md`)._
+**Demo video (4:01, faceless, captions):**
+https://youtu.be/hEWsw-YRt08
+
+**Live demo:** https://deaconjason-stack.github.io/contextcon-domonique-remembers/
+
+**Submission:** Published on HackerEarth Dec 21, 2026 (Challenge 3),
+editable until Jan 17, 2027, 11:59 PM PT.
 
 ## Quick start
 
@@ -139,11 +144,11 @@ nothing else.
 - [x] Meko account + `ContextCon` API key (free tier, Dec 4, 2026)
 - [x] Stages A–E lab training signed off by Jason
 - [x] Entry repo built locally (this repo)
-- [ ] Demo video recorded, under 5 minutes (`demo/demo-script.md`)
-- [ ] Demo link added to this README
+- [x] Demo video recorded, under 5 minutes (4:01, faceless captions: https://youtu.be/hEWsw-YRt08)
+- [x] Demo link added to this README (https://deaconjason-stack.github.io/contextcon-domonique-remembers/)
 - [x] Repo pushed to public GitHub (Dec 4, 2026 — all 82 files, 22 commits, batches 1–3)
 - [x] License chosen: Apache License 2.0 (Dec 4, 2026)
-- [ ] Submission made on HackerEarth before **Jan 17, 2027, 11:59 PM PT**
+- [x] Submission published on HackerEarth Dec 21, 2026 (editable until **Jan 17, 2027, 11:59 PM PT**)
 
 ## Repo structure
 
