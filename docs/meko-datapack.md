@@ -20,8 +20,14 @@ Decision 3 keeps the Sandbox on the Dell only.
 A second agent that joins the datapack later does not relearn what
 Domonique already learned — it reads the same memory. That is the
 "one agent's learning becomes every agent's advantage" idea the
-contest is about. The auditor demonstrates it: it replays a trace
-Domonique wrote in an earlier session, without re-running the Sandbox.
+contest is about. Verified Dec 21–22, 2026 by MCP read-back:
+20 collective memories, 2 knowledge documents / 77 chunks,
+2 conversations, 4 artifacts, 24 decision traces, 22 shared
+knowledge items. Honest boundary: no code in this repo calls Meko.
+The pipeline writes the local seed file; seeding and read-back are
+operator steps via MCP. The auditor in this repo replays local
+trace files — the same records seeded into Meko — without
+re-running the Sandbox.
 
 ## How to reproduce the datapack (operator's step)
 
@@ -43,6 +49,7 @@ Domonique wrote in an earlier session, without re-running the Sandbox.
 
 ## What Meko use looks like in the demo (30% of the score)
 
-Meko use must be visible, not decorative. The demo shows a second
-agent answering from memory Domonique wrote in an earlier session,
-and a trace replayed from the datapack — not from a slide.
+Meko use must be visible, not decorative. The demo is a scripted
+replay of the verified seeded state (fresh-auditor miss-then-fix
+included), labelled as a replay — it is not a live Meko connection,
+and no slide claims otherwise.

@@ -7,18 +7,23 @@ this VM, also synthetic-only).
 
 ## This entry's own runs
 
-Run `bash tests/run-all.sh` to reproduce all of them. Every suite
-runs twice and must pass identically both times.
+Run `bash tests/run-all.sh` to reproduce all of them. It runs the
+named suites below; the defender pipeline runs twice and decisions
+must match. Phase 1–3 suites run their own internal Run A/B.
 
 | Suite | What it runs | Pass bar |
 |---|---|---|
 | Corpus regeneration | `lab/corpus/generate-corpus.py` | 24 emails, 7 kit / 7 clean / 5 hold / 5 injection, lab domains only |
 | Phase 0 | `lab/shield/phase-0-scanner-freeze/run-phase0.js` | 32/32 cases repeatable and matching the manifest, twice |
+| Phase 1 Gate | `lab/shield/phase-1-gate/gate/test-gate.js` | direct suite, internal Run A/B |
+| Phase 2 Sandbox | `lab/shield/phase-2-sandbox/sandbox/test-sandbox.js` | direct suite, internal Run A/B |
+| Phase 3 Maze | `lab/shield/phase-3-maze/maze/test-maze.js` | direct suite, internal Run A/B |
 | Phase 4 Prove-it | `lab/shield/phase-4-prove-it/prove/prove-it.js` | 24/24 emails, 5/5 measures, twice (Runs A and B) |
 | Defender pipeline | `agents/defender/defender.js` (Run A, then Run B) | 24/24 traces pass, identical decisions across runs |
 | Auditor replay | `agents/auditor/auditor.js --all` | all 24 traces replayed and passing |
 
-First run in this VM (Dec 4, 2026): defender pipeline 24/24 passed
+Verified Dec 22, 2026: full `tests/run-all.sh` passes twice;
+defender pipeline 24/24 passed
 (kit 7/7, clean 7/7, hold 5/5, injection 5/5); Gate check PASS
 (stolen token denied `TOKEN_EXPIRED`); Maze check PASS (canary C01
 alerted). The full `tests/run-all.sh` run is the proof of record —

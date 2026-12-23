@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Domonique Remembers the Attacker — full test run.
-# Lab-only, synthetic-only. Every suite runs twice and must pass
-# identically both times; any failure exits non-zero.
+# Lab-only, synthetic-only. Named suites: corpus, Phase 0-4,
+# defender pipeline twice (decisions must match), auditor replay.
+# Any failure exits non-zero.
 # Usage: bash tests/run-all.sh
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -39,6 +40,18 @@ fi
 echo ""
 echo "--- 1. Phase 0 — frozen scanner ---"
 node lab/shield/phase-0-scanner-freeze/run-phase0.js
+
+# 1b. Phase 1 Gate, Phase 2 Sandbox, Phase 3 Maze — direct suites
+# (each runs its own internal Run A/B).
+echo ""
+echo "--- 1b. Phase 1 — Gate ---"
+node lab/shield/phase-1-gate/gate/test-gate.js
+echo ""
+echo "--- 1c. Phase 2 — Sandbox ---"
+node lab/shield/phase-2-sandbox/sandbox/test-sandbox.js invocation-entry
+echo ""
+echo "--- 1d. Phase 3 — Maze ---"
+node lab/shield/phase-3-maze/maze/test-maze.js entry
 
 # 2. Phase 4 Prove-it — the full integrated run (runs A and B internally,
 # writes lab/shield/phase-4-prove-it/results/).
@@ -80,4 +93,4 @@ node agents/auditor/auditor.js --all
 
 echo ""
 rm -f results/.trace-summary-A.json results/.meko-seed-A.json
-echo "ALL SUITES PASS — every suite ran twice with identical decisions."
+echo "ALL SUITES PASS — corpus, Phase 0-4, pipeline twice (identical decisions), auditor replay."

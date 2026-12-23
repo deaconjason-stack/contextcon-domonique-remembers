@@ -3,8 +3,9 @@
  * Auditor agent (NEW code).
  *
  * Lab-only, defensive, synthetic-only. The auditor is the second agent
- * in the entry: it reads the same datapack — here, the local trace
- * files the defender pipeline wrote — and answers, with evidence,
+ * in the entry: it reads the local trace files the defender pipeline wrote
+ * (same records seeded into Meko via MCP outside this repo; no
+ * live Meko call here) and answers, with evidence,
  * "why did the agent do that?" It never re-runs the Sandbox and never
  * re-learns what Domonique already learned; it replays her trace.
  *
@@ -62,12 +63,21 @@ function main() {
     console.error("No traces yet — run the defender first: node agents/defender/defender.js");
     process.exit(2);
   }
+  if (arg !== "--all" && !/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(arg)) {
+    console.error(`Invalid trace id: ${arg}`);
+    process.exit(2);
+  }
   const ids = arg === "--all"
     ? fs.readdirSync(TRACES_DIR).sort().map((f) => f.replace(/\.json$/, ""))
     : [arg];
   let ok = true;
   for (const id of ids) {
-    const file = path.join(TRACES_DIR, `${id}.json`);
+    const file = path.resolve(TRACES_DIR, `${id}.json`);
+    if (!file.startsWith(path.resolve(TRACES_DIR) + path.sep)) {
+      console.error(`Invalid trace id: ${id}`);
+      ok = false;
+      continue;
+    }
     if (!fs.existsSync(file)) {
       console.error(`No trace for ${id} in ${TRACES_DIR}. Run the defender first.`);
       ok = false;

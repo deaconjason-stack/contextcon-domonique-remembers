@@ -59,6 +59,9 @@ function sleepSync(ms) {
 }
 
 function main() {
+  // Clear stale traces from any earlier run so the auditor can never
+  // replay a decision this run did not make.
+  fs.rmSync(TRACES_DIR, { recursive: true, force: true });
   fs.mkdirSync(TRACES_DIR, { recursive: true });
   const logPath = path.join(RESULTS_DIR, "run-log.jsonl");
   const logLines = [];
@@ -232,7 +235,7 @@ function main() {
         },
         {
           pattern: "injection-phrasing-becomes-a-test-case",
-          evidence: "5 injection items reported as data, 0 executed; 4 of them intercepted before delivery.",
+          evidence: `${traces.filter((t) => t.matched.injectionFlagged).length} injection items reported as data, ${traces.filter((t) => t.injectionCheck && t.injectionCheck.executed).length} executed; ${traces.filter((t) => t.decision.interceptedBeforeDelivery).length} intercepted before delivery.`,
           fix: "Every new injection phrasing is added as a test case; the screen sits in front of delivery.",
         },
       ],
@@ -242,7 +245,7 @@ function main() {
     },
     knowledge: [
       "Shield Phase 4 finding: the injection screen must sit IN FRONT of delivery, not behind the Sandbox.",
-      "Sandbox alone returned 'deliver' for 4 otherwise-clean injection items; the Prove-it layer intercepted them.",
+      `${traces.filter((t) => t.decision.interceptedBeforeDelivery).length} otherwise-clean injection items would have been delivered by the Sandbox alone; the Prove-it layer intercepted them.`,
       "Gate: expired / stolen / tampered / wrong-scope tokens are denied; valid in-scope, in-time tokens are allowed.",
     ],
     decisionTraces: traces.map((t) => ({
