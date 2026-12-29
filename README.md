@@ -3,7 +3,7 @@
 **ContextCon: Remember Everything — HackerEarth, Theme 07 Auditability
 (primary), Theme 03 fraud detection (scenario).**
 **Team:** Jason's Team — solo, Jason Henderson. Registered Dec 4, 2026.
-**Submission due: Jan 17, 2027, 11:59 PM PT.** Demo video (< 5 min),
+**Submission due: Jan 17, 2027 (IST; internal safe deadline Jan 16 CT).** Demo video (< 5 min),
 public GitHub repo, optional documentation. Judging Jan 18–24, 2027;
 winners Feb 2027. Prize pool $10,000.
 
@@ -62,7 +62,7 @@ https://youtu.be/hEWsw-YRt08
 **Live demo:** https://deaconjason-stack.github.io/contextcon-domonique-remembers/
 
 **Submission:** Published on HackerEarth Dec 21, 2026 (Challenge 3),
-editable until Jan 17, 2027, 11:59 PM PT.
+editable until Jan 17, 2027 (IST; internal safe deadline Jan 16 CT).
 
 ## Quick start
 
@@ -165,7 +165,7 @@ Apache License 2.0 — see `LICENSE`. Copyright 2026 Jason Henderson.
 - [x] Demo link added to this README (https://deaconjason-stack.github.io/contextcon-domonique-remembers/)
 - [x] Repo pushed to public GitHub
 - [x] License chosen: Apache License 2.0 (Dec 4, 2026)
-- [x] Submission published on HackerEarth Dec 21, 2026 (editable until **Jan 17, 2027, 11:59 PM PT**)
+- [x] Submission published on HackerEarth Dec 21, 2026 (editable until **Jan 17, 2027 (IST; internal safe deadline Jan 16 CT)**)
 
 ## Repo structure
 
